@@ -1,7 +1,5 @@
 # Lyriglide
-## Support Lyriglide
-If you like it, you can tip me by UPI.
-8088977692@fam <img src="myupi.png" alt="UPI QR code" width="250">
+
 
 Lyriglide is a desktop app that shows animated, synced lyrics for whichever
 song is currently playing. It reads the active media player's title, artist,
