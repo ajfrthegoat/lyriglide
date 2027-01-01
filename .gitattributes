@@ -1,0 +1,13 @@
+* text=auto
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sh text eol=lf
+*.py text eol=lf
+*.qml text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.desktop text eol=lf
+
+*.ico binary
+*.png binary
