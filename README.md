@@ -35,9 +35,11 @@ Requirements:
   players.
 - Internet access for the first lyrics lookup.
 
-Open a terminal in the LyricSync folder and run:
+Clone the repository and run the installer:
 
 ```bash
+git clone https://github.com/arhamvalomc22-tech/lyricsync.git
+cd lyricsync
 ./install.sh
 ```
 
@@ -114,9 +116,11 @@ Requirements:
   Python 3.11+). During setup, tick **Add python.exe to PATH**.
 - Internet access to install packages and fetch lyrics.
 
-Open **Command Prompt** or **PowerShell** in the LyricSync folder and run:
+Clone the repository, then run the installer. In **Command Prompt** or **PowerShell**:
 
 ```bat
+git clone https://github.com/arhamvalomc22-tech/lyricsync.git
+cd lyricsync
 install.bat
 ```
 
