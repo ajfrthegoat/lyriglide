@@ -39,7 +39,7 @@ Requirements:
 Clone the repository and run the installer:
 
 ```bash
-git clone https://github.com/arhamvalomc22-tech/lyriglide
+git clone https://github.com/ajfrthegoat/lyriglide
 cd lyriglide
 ./install.sh
 ```
@@ -120,7 +120,7 @@ Requirements:
 Clone the repository, then run the installer. In **Command Prompt** or **PowerShell**:
 
 ```bat
-git clone https://github.com/arhamvalomc22-tech/lyriglide
+git clone https://github.com/ajfrthegoat/lyriglide
 cd lyriglide
 install.bat
 ```
