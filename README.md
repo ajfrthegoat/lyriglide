@@ -22,8 +22,8 @@ the lyrics in a dark Qt Quick window.
 - `--demo` shows fake lyrics advancing every 2 seconds and never touches the
   player, LRCLIB or the cache.
 
-> **Windows support is experimental.** The Windows SMTC backend, `install.bat`
-> and `build_exe.bat` have not yet been tested on a real Windows 10/11 PC.
+> **Windows is tested and working on Windows with Python 3.14** The Windows SMTC backend, `install.bat`
+> and `build_exe.bat` been tested on a real Windows 10/11 PC.
 > Linux is the tested platform. Please report anything that fails on Windows.
 
 ## Install on Linux
@@ -103,10 +103,10 @@ sudo apt-get install playerctl   # or your distribution's package manager
 .venv/bin/python -m lyriglide gui
 ```
 
-## Install on Windows (experimental)
+## Install on Windows
 
-> **Experimental:** this has not been tested on a real Windows PC yet. The
-> Linux side is tested; Windows tests currently use mocked WinRT/SMTC objects.
+> Windows is tested and working on Windows with Python 3.14
+> Linux side is tested; Windows version is working, and has been tested on a windows OS pc
 
 Requirements:
 
@@ -151,8 +151,7 @@ seeking and track changes are read from System Media Transport Controls, and
 Lyriglide shows the cleaned track header and synced/plain lyrics just like on
 Linux.
 
-### Windows standalone executable (optional, experimental)
-
+### Windows standalone executable
 To build a one-folder, windowed `Lyriglide.exe` with its own icon and no
 console window:
 
@@ -343,7 +342,7 @@ are treated as misses.
   `Lyriglide.exe`, and rebuild with `build_exe.bat`. The script checks that the
   QML view, `QtQuick.Effects` MultiEffect plugin, Qt multimedia plugins and
   PyWinRT media backend were bundled.
-- **Windows support is experimental** — if live playback metadata is wrong or
+- **Windows is tested and working on Windows with Python 3.14** — if live playback metadata is wrong or
   missing, please include your Windows version, player app, and the output of
   `python -m lyriglide now-playing` in a report.
 
