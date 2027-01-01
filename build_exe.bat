@@ -36,41 +36,41 @@ if errorlevel 1 goto :fail
 "%PYTHON%" -m pip install -r requirements.txt pyinstaller
 if errorlevel 1 goto :fail
 
-echo Building LyricSync.exe (one-folder) ...
+echo Building Lyriglide.exe (one-folder) ...
 if exist "build" rmdir /s /q "build"
-if exist "dist\LyricSync" rmdir /s /q "dist\LyricSync"
-"%PYTHON%" -m PyInstaller --noconfirm --clean LyricSync.spec
+if exist "dist\Lyriglide" rmdir /s /q "dist\Lyriglide"
+"%PYTHON%" -m PyInstaller --noconfirm --clean Lyriglide.spec
 if errorlevel 1 goto :fail
 
-if not exist "dist\LyricSync\LyricSync.exe" (
-    echo ERROR: dist\LyricSync\LyricSync.exe was not created.
+if not exist "dist\Lyriglide\Lyriglide.exe" (
+    echo ERROR: dist\Lyriglide\Lyriglide.exe was not created.
     goto :fail
 )
-if not exist "dist\LyricSync\_internal\lyricsync\ui\LyricsView.qml" (
+if not exist "dist\Lyriglide\_internal\lyriglide\ui\LyricsView.qml" (
     echo ERROR: The QML lyric view was not bundled.
     goto :fail
 )
-if not exist "dist\LyricSync\_internal\PySide6\qml\QtQuick\Effects\qmldir" (
+if not exist "dist\Lyriglide\_internal\PySide6\qml\QtQuick\Effects\qmldir" (
     echo ERROR: The QtQuick.Effects MultiEffect plugin was not bundled.
     goto :fail
 )
-if not exist "dist\LyricSync\_internal\PySide6\qml\QtQuick\Effects\effectsplugin.dll" (
+if not exist "dist\Lyriglide\_internal\PySide6\qml\QtQuick\Effects\effectsplugin.dll" (
     echo ERROR: The QtQuick.Effects native plugin was not bundled.
     goto :fail
 )
-dir /b "dist\LyricSync\_internal\PySide6\plugins\multimedia\*.dll" >nul 2>nul
+dir /b "dist\Lyriglide\_internal\PySide6\plugins\multimedia\*.dll" >nul 2>nul
 if errorlevel 1 (
     echo ERROR: Qt multimedia plugins were not bundled.
     goto :fail
 )
-if not exist "dist\LyricSync\_internal\winrt\windows\media\control\_table.pywinrt" (
+if not exist "dist\Lyriglide\_internal\winrt\windows\media\control\_table.pywinrt" (
     echo ERROR: The pywinrt Windows media backend was not bundled.
     goto :fail
 )
 
 echo.
-echo Build complete: dist\LyricSync\LyricSync.exe
-echo Keep the entire dist\LyricSync folder together when copying or distributing.
+echo Build complete: dist\Lyriglide\Lyriglide.exe
+echo Keep the entire dist\Lyriglide folder together when copying or distributing.
 exit /b 0
 
 :fail

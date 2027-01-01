@@ -8,8 +8,8 @@ from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
-from lyricsync import __version__
-from lyricsync.lrclib import (
+from lyriglide import __version__
+from lyriglide.lrclib import (
     FALLBACK_DELAY_SECONDS,
     USER_AGENT,
     HttpResponse,
@@ -100,13 +100,13 @@ def make_client(handler: Callable[[str, dict[str, str]], HttpResponse]) -> tuple
 
 
 def test_user_agent_names_the_app_and_version() -> None:
-    assert USER_AGENT.startswith("LyricSync/")
+    assert USER_AGENT.startswith("Lyriglide/")
     assert __version__ in USER_AGENT
 
 
 def test_get_success_sends_signature_and_user_agent_without_search() -> None:
     def handler(url: str, headers: dict[str, str]) -> HttpResponse:
-        assert headers["User-Agent"].startswith("LyricSync/")
+        assert headers["User-Agent"].startswith("Lyriglide/")
         assert headers["Accept"] == "application/json"
         return json_response(make_payload())
 

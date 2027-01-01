@@ -1,7 +1,7 @@
 """Read the active media player.
 
 On Linux this module uses ``playerctl``/MPRIS; on Windows it delegates to the
-System Media Transport Controls backend in :mod:`lyricsync.winplayer`.  It
+System Media Transport Controls backend in :mod:`lyriglide.winplayer`.  It
 performs small, bounded calls that can run from a worker thread while the UI
 stays responsive.  Player selection prefers a player whose status is
 ``Playing``; paused players are used only when nothing is playing, and stopped

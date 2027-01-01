@@ -10,21 +10,21 @@ from PySide6.QtCore import QCoreApplication
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtTest import QTest
 
-from lyricsync.controller import (
+from lyriglide.controller import (
     LiveController,
     PlaybackClock,
     active_line_index,
     format_offset,
 )
-from lyricsync.lrc import LyricLine
-from lyricsync.lrclib import (
+from lyriglide.lrc import LyricLine
+from lyriglide.lrclib import (
     LyricsNetworkError,
     LyricsRateLimitedError,
     LyricsRecord,
     LyricsResult,
 )
-from lyricsync.player import PlayerSnapshot, PlayerctlNotFoundError
-from lyricsync.service import LookupOutcome
+from lyriglide.player import PlayerSnapshot, PlayerctlNotFoundError
+from lyriglide.service import LookupOutcome
 
 
 @pytest.fixture(scope="session")
@@ -587,7 +587,7 @@ def test_no_player_and_playerctl_errors_show_clear_messages(qt_app) -> None:
 def test_qml_live_view_loads_and_exposes_stage4_controls(qt_app) -> None:
     from pathlib import Path
 
-    from lyricsync.gui import QML_PATH, create_engine
+    from lyriglide.gui import QML_PATH, create_engine
 
     qml = Path(QML_PATH).read_text(encoding="utf-8")
     assert "title: lyricView.windowTitle" in qml
@@ -606,11 +606,11 @@ def test_qml_live_view_loads_and_exposes_stage4_controls(qt_app) -> None:
     assert engine.rootObjects(), "LyricsView.qml failed to load with LiveController"
     win = engine.rootObjects()[0]
     try:
-        assert win.title() == "LyricSync"
+        assert win.title() == "Lyriglide"
         load_synced(controller)
         QTest.qWait(80)
         assert win.property("activeIndex") == 0
-        assert win.property("title") == "LyricSync"
+        assert win.property("title") == "Lyriglide"
     finally:
         del win
         del engine
@@ -618,8 +618,8 @@ def test_qml_live_view_loads_and_exposes_stage4_controls(qt_app) -> None:
 
 
 def test_gui_command_starts_live_window(monkeypatch) -> None:
-    import lyricsync.cli as cli
-    import lyricsync.gui as gui
+    import lyriglide.cli as cli
+    import lyriglide.gui as gui
 
     calls: list[str] = []
     monkeypatch.setattr(gui, "run_live", lambda: calls.append("gui") or 0)

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from lyricsync.player import choose_player
+from lyriglide.player import choose_player
 
 
 def test_playing_player_beats_paused_player() -> None:

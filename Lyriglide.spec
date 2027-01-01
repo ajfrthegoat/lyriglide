@@ -8,10 +8,10 @@ from PyInstaller.utils.hooks.qt import pyside6_library_info
 
 project_root = Path(SPECPATH).resolve()
 
-# Bundle the application QML view and icon exactly where lyricsync.gui expects
-# them (lyricsync/ui next to the frozen package modules).
+# Bundle the application QML view and icon exactly where lyriglide.gui expects
+# them (lyriglide/ui next to the frozen package modules).
 datas = [
-    (str(project_root / "lyricsync" / "ui"), "lyricsync/ui"),
+    (str(project_root / "lyriglide" / "ui"), "lyriglide/ui"),
 ]
 binaries = []
 
@@ -23,7 +23,7 @@ hiddenimports = [
     "PySide6.QtMultimedia",
     "PySide6.QtMultimediaWidgets",
     "shiboken6",
-    "lyricsync.winplayer",
+    "lyriglide.winplayer",
 ]
 
 # On Windows the pywinrt projection packages provide the System Media
@@ -61,7 +61,7 @@ for plugin_type in (
 
 
 a = Analysis(
-    [str(project_root / "run_lyricsync.py")],
+    [str(project_root / "run_lyriglide.py")],
     pathex=[str(project_root)],
     binaries=binaries,
     datas=datas,
@@ -81,7 +81,7 @@ exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name="LyricSync",
+    name="Lyriglide",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -92,7 +92,7 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon=str(project_root / "lyricsync" / "ui" / "lyricsync.ico"),
+    icon=str(project_root / "lyriglide" / "ui" / "lyriglide.ico"),
 )
 
 coll = COLLECT(
@@ -102,5 +102,5 @@ coll = COLLECT(
     strip=False,
     upx=False,
     upx_exclude=[],
-    name="LyricSync",
+    name="Lyriglide",
 )

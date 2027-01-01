@@ -1,4 +1,4 @@
-"""Command-line entry points for LyricSync."""
+"""Command-line entry points for Lyriglide."""
 
 from __future__ import annotations
 
@@ -70,7 +70,7 @@ def _print_no_active_player() -> None:
     try:
         players = list_players()
     except PlayerError as exc:
-        print(f"LyricSync: {exc}", file=sys.stderr)
+        print(f"Lyriglide: {exc}", file=sys.stderr)
         return
 
     if not players:
@@ -107,10 +107,10 @@ def _cmd_now_playing() -> int:
     try:
         snapshot = read_current()
     except BackendUnavailableError as exc:
-        print(f"LyricSync: {exc}", file=sys.stderr)
+        print(f"Lyriglide: {exc}", file=sys.stderr)
         return 1
     except PlayerError as exc:
-        print(f"LyricSync: could not read player state: {exc}", file=sys.stderr)
+        print(f"Lyriglide: could not read player state: {exc}", file=sys.stderr)
         return 1
 
     if snapshot is None:
@@ -180,7 +180,7 @@ def _cmd_demo() -> int:
         from .gui import run_demo
     except ImportError as exc:
         print(
-            f"LyricSync: could not start the lyric demo (PySide6/Qt is unavailable: {exc})",
+            f"Lyriglide: could not start the lyric demo (PySide6/Qt is unavailable: {exc})",
             file=sys.stderr,
         )
         return 1
@@ -192,7 +192,7 @@ def _cmd_gui() -> int:
         from .gui import run_live
     except ImportError as exc:
         print(
-            f"LyricSync: could not start the lyric window (PySide6/Qt is unavailable: {exc})",
+            f"Lyriglide: could not start the lyric window (PySide6/Qt is unavailable: {exc})",
             file=sys.stderr,
         )
         return 1
@@ -209,10 +209,10 @@ def _cmd_lyrics(args: argparse.Namespace) -> int:
         try:
             snapshot = read_current()
         except BackendUnavailableError as exc:
-            print(f"LyricSync: {exc}", file=sys.stderr)
+            print(f"Lyriglide: {exc}", file=sys.stderr)
             return 1
         except PlayerError as exc:
-            print(f"LyricSync: could not read player state: {exc}", file=sys.stderr)
+            print(f"Lyriglide: could not read player state: {exc}", file=sys.stderr)
             return 1
 
         if snapshot is None:
@@ -236,13 +236,13 @@ def _cmd_lyrics(args: argparse.Namespace) -> int:
             use_cache=not args.no_cache,
         )
     except LyricsRateLimitedError as exc:
-        print(f"LyricSync: {exc}.", file=sys.stderr)
+        print(f"Lyriglide: {exc}.", file=sys.stderr)
         return 1
     except LyricsNetworkError as exc:
-        print(f"LyricSync: {exc}", file=sys.stderr)
+        print(f"Lyriglide: {exc}", file=sys.stderr)
         return 1
     except LyricsAPIError as exc:
-        print(f"LyricSync: LRCLIB request failed: {exc}", file=sys.stderr)
+        print(f"Lyriglide: LRCLIB request failed: {exc}", file=sys.stderr)
         return 1
 
     _print_lyrics_result(title, artist, outcome)
@@ -251,7 +251,7 @@ def _cmd_lyrics(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="lyricsync",
+        prog="lyriglide",
         description=f"{APP_NAME} {__version__} - synced lyrics for the song playing on your desktop.",
     )
     parser.add_argument(

@@ -1,10 +1,10 @@
-"""Entry point for the PyInstaller Windows build (LyricSync.exe)."""
+"""Entry point for the PyInstaller Windows build (Lyriglide.exe)."""
 
 from __future__ import annotations
 
 import sys
 
-from lyricsync.cli import main
+from lyriglide.cli import main
 
 
 if __name__ == "__main__":

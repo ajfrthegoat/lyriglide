@@ -1,4 +1,4 @@
-"""Fake lyric data and controller for ``lyricsync --demo``.
+"""Fake lyric data and controller for ``lyriglide --demo``.
 
 Demo mode is deliberately self-contained: it never imports or calls playerctl,
 LRCLIB or the disk cache.  A timer advances the active line every two seconds
@@ -19,7 +19,7 @@ __all__ = [
 ]
 
 DEMO_TITLE = "Demo Song"
-DEMO_ARTIST = "LyricSync Demo"
+DEMO_ARTIST = "Lyriglide Demo"
 DEMO_BADGE = "DEMO"
 DEMO_INTERVAL_MS = 2000
 
@@ -36,7 +36,7 @@ DEMO_LINES: tuple[str, ...] = (
     "Chasing echoes till the morning comes",
     (
         "These are only placeholder words, a long and winding line that keeps "
-        "on going so you can see how LyricSync wraps a very long lyric without "
+        "on going so you can see how Lyriglide wraps a very long lyric without "
         "letting it collide with the lines above or below it."
     ),
     "La la la, let the night unfold",
@@ -119,7 +119,7 @@ class DemoController(QObject):
 
     @Property(str, notify=windowTitleChanged)
     def windowTitle(self) -> str:
-        return "LyricSync — Demo"
+        return "Lyriglide — Demo"
 
     @Slot()
     def advance(self) -> None:

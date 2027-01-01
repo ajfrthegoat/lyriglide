@@ -1,7 +1,7 @@
 """Local on-disk cache for successful LRCLIB lookups.
 
-Files live under ``$LYRICSYNC_CACHE_DIR`` if set, otherwise
-``$XDG_CACHE_HOME/lyricsync`` (or ``~/.cache/lyricsync``).  The cache key is a
+Files live under ``$LYRIGLIDE_CACHE_DIR`` if set, otherwise
+``$XDG_CACHE_HOME/lyriglide`` (or ``~/.cache/lyriglide``).  The cache key is a
 hash of the normalized cleaned title, artist and rounded duration (album is
 not part of the key, so the same track found through different players shares
 one entry).  Writes are atomic; corrupt or unreadable entries are treated as
@@ -27,12 +27,12 @@ SCHEMA_VERSION = 1
 
 
 def default_cache_root() -> Path:
-    override = os.environ.get("LYRICSYNC_CACHE_DIR", "").strip()
+    override = os.environ.get("LYRIGLIDE_CACHE_DIR", "").strip()
     if override:
         return Path(override).expanduser()
     xdg_cache = os.environ.get("XDG_CACHE_HOME", "").strip()
     base = Path(xdg_cache).expanduser() if xdg_cache else Path.home() / ".cache"
-    return base / "lyricsync"
+    return base / "lyriglide"
 
 
 def _normalize_component(value: str) -> str:

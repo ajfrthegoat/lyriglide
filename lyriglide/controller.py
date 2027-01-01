@@ -1,8 +1,8 @@
-"""Live player controller for the LyricSync lyric window.
+"""Live player controller for the Lyriglide lyric window.
 
 The GUI thread never blocks on ``playerctl`` or the network:
 
-* a poll timer submits :func:`lyricsync.player.read_current` to a worker pool;
+* a poll timer submits :func:`lyriglide.player.read_current` to a worker pool;
 * metadata changes are debounced before a lookup starts, so half-updated
   browser titles do not trigger a fetch for the wrong song;
 * :meth:`LyricsService.fetch` runs on a worker thread and every request carries
@@ -185,7 +185,7 @@ class LiveController(QObject):
         self._executor: Executor = (
             executor
             if executor is not None
-            else ThreadPoolExecutor(max_workers=2, thread_name_prefix="lyricsync")
+            else ThreadPoolExecutor(max_workers=2, thread_name_prefix="lyriglide")
         )
 
         self._accept_results = True

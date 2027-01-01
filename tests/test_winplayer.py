@@ -5,9 +5,9 @@ from enum import IntEnum
 
 import pytest
 
-import lyricsync.player as player
-import lyricsync.winplayer as winplayer
-from lyricsync.player import BackendUnavailableError
+import lyriglide.player as player
+import lyriglide.winplayer as winplayer
+from lyriglide.player import BackendUnavailableError
 
 
 class FakePlaybackStatus(IntEnum):

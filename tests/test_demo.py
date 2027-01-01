@@ -10,7 +10,7 @@ from PySide6.QtCore import QPoint, QPointF, Qt
 from PySide6.QtGui import QGuiApplication, QWheelEvent
 from PySide6.QtTest import QTest
 
-from lyricsync.demo import (
+from lyriglide.demo import (
     DEMO_ARTIST,
     DEMO_BADGE,
     DEMO_INTERVAL_MS,
@@ -31,7 +31,7 @@ def qt_app():
 
 
 def make_view(controller: DemoController):
-    from lyricsync.gui import create_engine
+    from lyriglide.gui import create_engine
 
     engine = create_engine(controller)
     assert engine.rootObjects(), "LyricsView.qml failed to load"
@@ -87,8 +87,8 @@ def test_demo_controller_timer_triggers_advance(qt_app) -> None:
 def test_demo_cli_does_not_touch_player_network_or_cache(
     tmp_path, monkeypatch
 ) -> None:
-    import lyricsync.cli as cli
-    import lyricsync.gui as gui
+    import lyriglide.cli as cli
+    import lyriglide.gui as gui
 
     calls: list[str] = []
 
@@ -102,7 +102,7 @@ def test_demo_cli_does_not_touch_player_network_or_cache(
     monkeypatch.setattr(gui, "run_demo", lambda: calls.append("demo") or 0)
 
     cache_dir = tmp_path / "cache"
-    monkeypatch.setenv("LYRICSYNC_CACHE_DIR", str(cache_dir))
+    monkeypatch.setenv("LYRIGLIDE_CACHE_DIR", str(cache_dir))
 
     assert cli.main(["--demo"]) == 0
     assert calls == ["demo"]
@@ -110,7 +110,7 @@ def test_demo_cli_does_not_touch_player_network_or_cache(
 
 
 def test_demo_flag_cannot_be_combined_with_a_command() -> None:
-    from lyricsync.cli import main
+    from lyriglide.cli import main
 
     with pytest.raises(SystemExit) as info:
         main(["--demo", "now-playing"])
@@ -118,7 +118,7 @@ def test_demo_flag_cannot_be_combined_with_a_command() -> None:
 
 
 def test_qml_view_uses_multieffect_blur_behaviors_and_glide() -> None:
-    from lyricsync.gui import QML_PATH
+    from lyriglide.gui import QML_PATH
 
     qml = Path(QML_PATH).read_text(encoding="utf-8")
     assert "import QtQuick.Effects" in qml

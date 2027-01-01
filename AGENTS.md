@@ -1,17 +1,17 @@
 # AGENTS.md
 
-Guidance for anyone (human or AI) changing LyricSync.
+Guidance for anyone (human or AI) changing Lyriglide.
 
 ## What this is
 
-LyricSync is a desktop app that shows the lyrics for whatever song is currently
+Lyriglide is a desktop app that shows the lyrics for whatever song is currently
 playing. On Linux it reads MPRIS metadata through `playerctl`; on Windows
 10/11 (experimental) it reads System Media Transport Controls through the
 PyWinRT packages. It fetches lyrics from [LRCLIB](https://lrclib.net) and
-renders synced lyrics with Qt Quick (QML). The Python package is `lyricsync`;
+renders synced lyrics with Qt Quick (QML). The Python package is `lyriglide`;
 on Linux the app is run from the repository root with
-`.venv/bin/python -m lyricsync`. Packaging/install scripts are `install.sh`,
-`install.bat`, `build_exe.bat` and `LyricSync.spec`.
+`.venv/bin/python -m lyriglide`. Packaging/install scripts are `install.sh`,
+`install.bat`, `build_exe.bat` and `Lyriglide.spec`.
 
 ## Stage-gated workflow (important)
 
@@ -33,13 +33,13 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements-dev.txt
 
 .venv/bin/python -m pytest -q
-.venv/bin/python -m lyricsync now-playing
-.venv/bin/python -m lyricsync lyrics
-.venv/bin/python -m lyricsync lyrics --no-cache
-.venv/bin/python -m lyricsync lyrics --title "505 (Live)" --artist "Arctic Monkeys" --duration 253
-.venv/bin/python -m lyricsync gui
-.venv/bin/python -m lyricsync --demo
-.venv/bin/pyside6-qmllint lyricsync/ui/LyricsView.qml
+.venv/bin/python -m lyriglide now-playing
+.venv/bin/python -m lyriglide lyrics
+.venv/bin/python -m lyriglide lyrics --no-cache
+.venv/bin/python -m lyriglide lyrics --title "505 (Live)" --artist "Arctic Monkeys" --duration 253
+.venv/bin/python -m lyriglide gui
+.venv/bin/python -m lyriglide --demo
+.venv/bin/pyside6-qmllint lyriglide/ui/LyricsView.qml
 ```
 
 `requirements.txt` pins PySide6 and conditionally (on `win32`) the PyWinRT
@@ -54,22 +54,22 @@ shortcut on Windows. `.gitattributes` enforces CRLF for `.bat` and LF for
 
 ## Files
 
-- `lyricsync/__init__.py` — app name and version.
-- `lyricsync/__main__.py`, `lyricsync/cli.py` — argument parsing and command entry points.
-- `lyricsync/player.py` — shared player snapshot/selection/errors plus the Linux `playerctl` backend and platform dispatch.
-- `lyricsync/winplayer.py` — Windows 10/11 SMTC backend using lazy PyWinRT imports (`winrt.windows.media.control`), with timeline position extrapolation and testable manager injection.
+- `lyriglide/__init__.py` — app name and version.
+- `lyriglide/__main__.py`, `lyriglide/cli.py` — argument parsing and command entry points.
+- `lyriglide/player.py` — shared player snapshot/selection/errors plus the Linux `playerctl` backend and platform dispatch.
+- `lyriglide/winplayer.py` — Windows 10/11 SMTC backend using lazy PyWinRT imports (`winrt.windows.media.control`), with timeline position extrapolation and testable manager injection.
 - `install.sh`, `install.bat` — Linux/Windows installers (venv, dependencies, launchers/shortcut).
-- `build_exe.bat`, `LyricSync.spec`, `run_lyricsync.py` — one-folder windowed Windows PyInstaller build.
-- `lyricsync/ui/lyricsync.svg`, `lyricsync/ui/lyricsync.ico` — app icons for Linux launchers and Windows shortcut/exe.
-- `lyricsync/titles.py` — pure title/artist cleaning logic for messy browser metadata.
-- `lyricsync/lrc.py` — pure LRC parser, plain-lyrics splitter and timestamp formatter.
-- `lyricsync/lrclib.py` — LRCLIB models, HTTP transport/client, ranking, error/retry-after handling.
-- `lyricsync/cache.py` — atomic JSON disk cache keyed by normalized title/artist/duration.
-- `lyricsync/service.py` — cache-aware lookup orchestration (`LyricsService.fetch`).
-- `lyricsync/demo.py` — fake demo lines and `DemoController` QML model (timer every 2 s).
-- `lyricsync/controller.py` — `LiveController`, pure `PlaybackClock`/`active_line_index`, worker-thread polling and fetching, debounce/stale-response guards, offset/plain mode.
-- `lyricsync/gui.py` — `QGuiApplication`/`QQmlApplicationEngine` bootstrap, `run_demo` and `run_live`.
-- `lyricsync/ui/LyricsView.qml` — dark animated lyric window using `MultiEffect` blur, manual scroll, message states, timing buttons and plain-lyrics presentation.
+- `build_exe.bat`, `Lyriglide.spec`, `run_lyriglide.py` — one-folder windowed Windows PyInstaller build.
+- `lyriglide/ui/lyriglide.svg`, `lyriglide/ui/lyriglide.ico` — app icons for Linux launchers and Windows shortcut/exe.
+- `lyriglide/titles.py` — pure title/artist cleaning logic for messy browser metadata.
+- `lyriglide/lrc.py` — pure LRC parser, plain-lyrics splitter and timestamp formatter.
+- `lyriglide/lrclib.py` — LRCLIB models, HTTP transport/client, ranking, error/retry-after handling.
+- `lyriglide/cache.py` — atomic JSON disk cache keyed by normalized title/artist/duration.
+- `lyriglide/service.py` — cache-aware lookup orchestration (`LyricsService.fetch`).
+- `lyriglide/demo.py` — fake demo lines and `DemoController` QML model (timer every 2 s).
+- `lyriglide/controller.py` — `LiveController`, pure `PlaybackClock`/`active_line_index`, worker-thread polling and fetching, debounce/stale-response guards, offset/plain mode.
+- `lyriglide/gui.py` — `QGuiApplication`/`QQmlApplicationEngine` bootstrap, `run_demo` and `run_live`.
+- `lyriglide/ui/LyricsView.qml` — dark animated lyric window using `MultiEffect` blur, manual scroll, message states, timing buttons and plain-lyrics presentation.
 - `tests/test_titles.py` — title-cleaning tests.
 - `tests/test_player.py` — pure player-selection tests.
 - `tests/test_winplayer.py` — Windows SMTC backend tests with mocked WinRT sessions/async operations (selection, metadata, timeline extrapolation, backend unavailable, platform dispatch).
@@ -87,7 +87,7 @@ shortcut on Windows. `.gitattributes` enforces CRLF for `.bat` and LF for
 Verified from the current working tree:
 
 - `.venv/bin/python -m pytest -q` passes: **210 tests**.
-- `.venv/bin/pyside6-qmllint lyricsync/ui/LyricsView.qml` exits 0, but reports
+- `.venv/bin/pyside6-qmllint lyriglide/ui/LyricsView.qml` exits 0, but reports
   22 expected `Unqualified access` warnings for the `lyricView` context
   property (lines 15, 32, 101, 126, 135, 157, 191, 203, 272×2, 273, 365, 382,
   391, 392, 401, 418, 424, 428, 437, 445 and 457).
@@ -114,14 +114,14 @@ Verified from the current working tree:
   WinRT objects on Linux; it has **not been tested on a real Windows 10/11 PC**.
   `install.bat`, `build_exe.bat`, the PowerShell desktop shortcut and real
   PyWinRT/SMTC playback are untested on Windows. The PyInstaller spec includes
-  the `lyricsync.winplayer` hidden import and conditionally the winrt namespace
+  the `lyriglide.winplayer` hidden import and conditionally the winrt namespace
   hidden imports/tables; `build_exe.bat` verifies the bundled winrt media table.
 - **Platform note:** Windows pywinrt requires 64-bit CPython 3.11+; Linux
   supports Python 3.10+.
 - **Git state:** branch `master` has no commits yet. Do not rely on git history
   to inspect earlier work. Before publishing, confirm no personal paths or
   secrets remain; `install.sh` generates desktop files instead of tracking a
-  machine-specific `LyricSync.desktop`.
+  machine-specific `Lyriglide.desktop`.
 
 ## Current behaviour (all stages)
 
@@ -176,7 +176,7 @@ Verified from the current working tree:
   again and search with `q="<artist> <title>"`. With no artist, `/api/get` is
   skipped and the structured search is by `track_name` only. Requests are
   sequential. A successful `/api/get` makes no further requests.
-- User-Agent is `LyricSync/0.1.0` (`LyricsClient.user_agent`), plus
+- User-Agent is `Lyriglide/0.1.0` (`LyricsClient.user_agent`), plus
   `Accept: application/json`. Base URL is `https://lrclib.net`.
 - Ranking (`select_best_record`): title similarity gate (>= 0.5), artist
   relatedness gate unless the title is exact and duration is within 2 s, then a
@@ -197,8 +197,8 @@ Verified from the current working tree:
 
 ### Cache (`cache.py`)
 
-- Root: `LYRICSYNC_CACHE_DIR` if set, else `$XDG_CACHE_HOME/lyricsync`, else
-  `~/.cache/lyricsync`. Files: `<root>/v1/lyrics/<sha256>.json`.
+- Root: `LYRIGLIDE_CACHE_DIR` if set, else `$XDG_CACHE_HOME/lyriglide`, else
+  `~/.cache/lyriglide`. Files: `<root>/v1/lyrics/<sha256>.json`.
 - Key: normalized cleaned title, artist and rounded duration (NFKC, casefold,
   whitespace collapsed); album is not part of the key. Invalid/out-of-range
   durations normalize to `None` in the key, matching `/api/get`.
@@ -221,14 +221,14 @@ Verified from the current working tree:
   lines. Not found prints to stderr and exits 1; instrumental prints a message
   and exits 0; network/API/rate-limit errors print friendly messages and exit 1.
 - CLI output stays well under typical terminal widths; do not print tracebacks.
-- `gui` imports `lyricsync.gui.run_live` and opens the live lyric window.
+- `gui` imports `lyriglide.gui.run_live` and opens the live lyric window.
   `run_live()` creates `LyricsService` and `LiveController` lazily (only on this
   path), starts polling/timers, and stops the controller when the event loop
   exits. QML load failure prints a friendly message and returns 1.
 - `--demo` (top-level, cannot be combined with a subcommand) imports
-  `lyricsync.gui.run_demo` and opens the Qt Quick lyric window. It must never
+  `lyriglide.gui.run_demo` and opens the Qt Quick lyric window. It must never
   invoke playerctl, LRCLIB, or read/write the cache. Tests cover this using
-  stubs and a temp `LYRICSYNC_CACHE_DIR`.
+  stubs and a temp `LYRIGLIDE_CACHE_DIR`.
 
 ### Live controller (`controller.py`)
 
@@ -287,11 +287,11 @@ Verified from the current working tree:
   subset: `lines`, `activeIndex`, `trackTitle`, `trackArtist`, `badgeText`,
   `message` (empty), `plainMode`/`canTogglePlain`/`timingAvailable` (false),
   `offsetSeconds`/`offsetLabel` (`0.0 s`), `windowTitle`
-  (`LyricSync — Demo`), and no-op slots `stepOffset`, `togglePlainMode`,
+  (`Lyriglide — Demo`), and no-op slots `stepOffset`, `togglePlainMode`,
   `refresh_active_line`. A `QTimer` at `DEMO_INTERVAL_MS` (2000 ms) advances
   `activeIndex` with wraparound. `DEMO_LINES` includes a long wrapping
   placeholder line. `advance()` is a public slot for tests.
-- `gui.create_engine(controller)` loads `lyricsync/ui/LyricsView.qml` from the
+- `gui.create_engine(controller)` loads `lyriglide/ui/LyricsView.qml` from the
   package directory and exposes the controller as context property `lyricView`.
   `run_demo()` and `run_live()` create a `QGuiApplication` if needed, keep
   controller/engine alive for the event loop, and return 1 with a clear message

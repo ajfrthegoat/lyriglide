@@ -2,14 +2,14 @@ from __future__ import annotations
 
 import pytest
 
-from lyricsync.cache import LyricsCache
-from lyricsync.lrclib import (
+from lyriglide.cache import LyricsCache
+from lyriglide.lrclib import (
     LyricsNetworkError,
     LyricsQuery,
     LyricsRecord,
     LyricsResult,
 )
-from lyricsync.service import LyricsService
+from lyriglide.service import LyricsService
 
 
 def make_result(

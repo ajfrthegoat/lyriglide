@@ -1,4 +1,4 @@
-"""Qt Quick bootstrap for the LyricSync lyric window."""
+"""Qt Quick bootstrap for the Lyriglide lyric window."""
 
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ def run_demo() -> int:
         app = existing
     else:
         print(
-            "LyricSync: the lyric demo requires a QGuiApplication.",
+            "Lyriglide: the lyric demo requires a QGuiApplication.",
             file=sys.stderr,
         )
         return 1
@@ -50,7 +50,7 @@ def run_demo() -> int:
     controller = DemoController()
     engine = create_engine(controller)
     if not engine.rootObjects():
-        print("LyricSync: failed to load the lyric view.", file=sys.stderr)
+        print("Lyriglide: failed to load the lyric view.", file=sys.stderr)
         return 1
     return app.exec()
 
@@ -67,7 +67,7 @@ def run_live() -> int:
         app = existing
     else:
         print(
-            "LyricSync: the lyric window requires a QGuiApplication.",
+            "Lyriglide: the lyric window requires a QGuiApplication.",
             file=sys.stderr,
         )
         return 1
@@ -81,7 +81,7 @@ def run_live() -> int:
     engine = create_engine(controller)
     if not engine.rootObjects():
         controller.stop()
-        print("LyricSync: failed to load the lyric view.", file=sys.stderr)
+        print("Lyriglide: failed to load the lyric view.", file=sys.stderr)
         return 1
     controller.start()
     try:

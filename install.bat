@@ -55,21 +55,21 @@ if not exist "%PYTHONW%" (
 )
 
 echo Creating desktop shortcut ...
-set "LYRICSYNC_ROOT=%ROOT%"
-set "LYRICSYNC_PYTHONW=%PYTHONW%"
-set "LYRICSYNC_ICON=%ROOT%lyricsync\ui\lyricsync.ico"
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$ws = New-Object -ComObject WScript.Shell; $desktop = [Environment]::GetFolderPath('Desktop'); $sc = $ws.CreateShortcut((Join-Path $desktop 'LyricSync.lnk')); $sc.TargetPath = $env:LYRICSYNC_PYTHONW; $sc.Arguments = '-m lyricsync gui'; $sc.WorkingDirectory = $env:LYRICSYNC_ROOT; $sc.IconLocation = $env:LYRICSYNC_ICON; $sc.Description = 'LyricSync - synced lyrics for the current song'; $sc.Save()"
+set "LYRIGLIDE_ROOT=%ROOT%"
+set "LYRIGLIDE_PYTHONW=%PYTHONW%"
+set "LYRIGLIDE_ICON=%ROOT%lyriglide\ui\lyriglide.ico"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$ws = New-Object -ComObject WScript.Shell; $desktop = [Environment]::GetFolderPath('Desktop'); $sc = $ws.CreateShortcut((Join-Path $desktop 'Lyriglide.lnk')); $sc.TargetPath = $env:LYRIGLIDE_PYTHONW; $sc.Arguments = '-m lyriglide gui'; $sc.WorkingDirectory = $env:LYRIGLIDE_ROOT; $sc.IconLocation = $env:LYRIGLIDE_ICON; $sc.Description = 'Lyriglide - synced lyrics for the current song'; $sc.Save()"
 if errorlevel 1 goto :fail
 
 echo.
-echo LyricSync is installed.
-echo A "LyricSync" shortcut was created on your Desktop. It opens the live
+echo Lyriglide is installed.
+echo A "Lyriglide" shortcut was created on your Desktop. It opens the live
 echo lyric window with no console window.
 echo.
 echo To start it from a terminal:
-echo   "%PYTHON%" -m lyricsync gui
+echo   "%PYTHON%" -m lyriglide gui
 echo To try the self-contained demo:
-echo   "%PYTHON%" -m lyricsync --demo
+echo   "%PYTHON%" -m lyriglide --demo
 exit /b 0
 
 :fail

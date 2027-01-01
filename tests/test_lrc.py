@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from lyricsync.lrc import (
+from lyriglide.lrc import (
     LyricLine,
     format_timestamp,
     parse_lrc,

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from lyricsync.titles import CleanTitle, clean_artist, clean_track
+from lyriglide.titles import CleanTitle, clean_artist, clean_track
 
 
 @pytest.mark.parametrize(

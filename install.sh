@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install LyricSync on Linux: create .venv, install Python dependencies,
+# Install Lyriglide on Linux: create .venv, install Python dependencies,
 # check system packages, and create app-menu and desktop launchers.
 set -euo pipefail
 
@@ -61,7 +61,7 @@ if [ "${#missing_packages[@]}" -gt 0 ] || [ "${#missing_libs[@]}" -gt 0 ]; then
     else
         info "Install playerctl and the Qt X11/OpenGL runtime libraries with your package manager."
     fi
-    info "Continuing with the LyricSync installation; --demo works without playerctl."
+    info "Continuing with the Lyriglide installation; --demo works without playerctl."
 else
     info "System package check: playerctl and common Qt runtime libraries found."
 fi
@@ -87,8 +87,8 @@ info "Installing Python dependencies ..."
 
 APP_DIR="$HOME/.local/share/applications"
 ICON_DIR="$HOME/.local/share/icons/hicolor/scalable/apps"
-ICON_SOURCE="$SCRIPT_DIR/lyricsync/ui/lyricsync.svg"
-ICON_DEST="$ICON_DIR/lyricsync.svg"
+ICON_SOURCE="$SCRIPT_DIR/lyriglide/ui/lyriglide.svg"
+ICON_DEST="$ICON_DIR/lyriglide.svg"
 
 mkdir -p "$APP_DIR" "$ICON_DIR"
 cp "$ICON_SOURCE" "$ICON_DEST"
@@ -115,15 +115,15 @@ write_launcher() {
 [Desktop Entry]
 Type=Application
 Version=1.0
-Name=LyricSync
+Name=Lyriglide
 Comment=Show synced lyrics for the song playing on your desktop
-Exec="$EXEC_PYTHON" -m lyricsync gui
+Exec="$EXEC_PYTHON" -m lyriglide gui
 Path=$SCRIPT_DIR
 Icon=$ICON_DEST
 Terminal=false
 Categories=AudioVideo;Audio;Player;
 StartupNotify=true
-StartupWMClass=LyricSync
+StartupWMClass=Lyriglide
 EOF
     chmod +x "$target"
     if command -v gio >/dev/null 2>&1; then
@@ -131,8 +131,8 @@ EOF
     fi
 }
 
-write_launcher "$APP_DIR/LyricSync.desktop"
-write_launcher "$DESKTOP_DIR/LyricSync.desktop"
+write_launcher "$APP_DIR/Lyriglide.desktop"
+write_launcher "$DESKTOP_DIR/Lyriglide.desktop"
 
 if command -v update-desktop-database >/dev/null 2>&1; then
     update-desktop-database "$APP_DIR" >/dev/null 2>&1 || true
@@ -142,10 +142,10 @@ if command -v gtk-update-icon-cache >/dev/null 2>&1; then
 fi
 
 info ""
-info "LyricSync is installed."
-info "  App menu launcher: $APP_DIR/LyricSync.desktop"
-info "  Desktop launcher:  $DESKTOP_DIR/LyricSync.desktop"
+info "Lyriglide is installed."
+info "  App menu launcher: $APP_DIR/Lyriglide.desktop"
+info "  Desktop launcher:  $DESKTOP_DIR/Lyriglide.desktop"
 info "Launch it from your app menu or desktop, or run:"
-info "  \"$VENV_PYTHON\" -m lyricsync gui"
+info "  \"$VENV_PYTHON\" -m lyriglide gui"
 info "Try the demo with:"
-info "  \"$VENV_PYTHON\" -m lyricsync --demo"
+info "  \"$VENV_PYTHON\" -m lyriglide --demo"

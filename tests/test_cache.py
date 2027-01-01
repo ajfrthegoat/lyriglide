@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import json
 
-from lyricsync.cache import LyricsCache, cache_key, default_cache_root
-from lyricsync.lrclib import LyricsRecord
+from lyriglide.cache import LyricsCache, cache_key, default_cache_root
+from lyriglide.lrclib import LyricsRecord
 
 
 def make_record(**overrides: object) -> LyricsRecord:
@@ -127,9 +127,9 @@ def test_no_temporary_files_are_left_behind(tmp_path) -> None:
 
 
 def test_default_cache_root_honours_environment(tmp_path, monkeypatch) -> None:
-    monkeypatch.setenv("LYRICSYNC_CACHE_DIR", str(tmp_path / "explicit"))
+    monkeypatch.setenv("LYRIGLIDE_CACHE_DIR", str(tmp_path / "explicit"))
     assert default_cache_root() == tmp_path / "explicit"
 
-    monkeypatch.delenv("LYRICSYNC_CACHE_DIR")
+    monkeypatch.delenv("LYRIGLIDE_CACHE_DIR")
     monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path / "xdg"))
-    assert default_cache_root() == tmp_path / "xdg" / "lyricsync"
+    assert default_cache_root() == tmp_path / "xdg" / "lyriglide"
